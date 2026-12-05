@@ -89,6 +89,7 @@ func installFakeGo(t *testing.T) fakeGo {
 	t.Setenv("FAKE_GO_VERSION", pinnedGoVersion(t))
 	t.Setenv("FAKE_STOCK_NM", "U _SecTrustCopyCertificateChain")
 	t.Setenv("FAKE_LEGACY_NM", "U _SecTrustGetCertificateAtIndex")
+	stubLicenseGate(t)
 	return f
 }
 
@@ -472,4 +473,14 @@ func copyLegacyOverlay(t *testing.T, repo string) {
 	if err != nil {
 		t.Fatalf("copy the legacy overlay into %s: %v", repo, err)
 	}
+}
+
+func stubLicenseGate(t *testing.T) {
+	t.Helper()
+	real := licenseGate
+	licenseGate = func(_ context.Context, o Options, stamp string, _ []build.Artifact) (string, error) {
+		p := filepath.Join(o.OutDir, stamp, licenseNoticesFile)
+		return p, os.WriteFile(p, []byte("fake notices\n"), 0o644)
+	}
+	t.Cleanup(func() { licenseGate = real })
 }
