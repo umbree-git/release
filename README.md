@@ -271,7 +271,9 @@ public:
   [`release-kit`](https://github.com/burrowee-git/release-kit)) **produces**
   the artifacts: version stamp, the shared CVE gate on a stable build
   (`cve-gate.sh`; `AGENTS.md`, "Every stable build runs the shared CVE gate"), `GOWORK=off` compile
-  for the four stock targets plus `darwin-amd64-legacy`, Developer-ID sign +
+  for the four stock targets plus `darwin-amd64-legacy`, the license gate on
+  every built binary (`license-policy.txt`; `AGENTS.md`, "Every build runs the
+  license gate"), which writes `THIRD_PARTY_NOTICES` into every zip, Developer-ID sign +
   notarize (darwin), per-target zips + `SHA256SUMS.txt` + minisign signature →
   `dist/<stamp>/`. The legacy target compiles with `go build -overlay` through
   `tools/legacy/darwin/`, so **the `go` on `PATH` must be exactly

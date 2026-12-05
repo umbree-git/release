@@ -3,7 +3,7 @@ module github.com/umbree-git/release
 go 1.26.5
 
 require (
-	github.com/burrowee-git/release-kit v0.1.1
+	github.com/burrowee-git/release-kit v0.1.2-0.20261205195023-f217894f5560
 	golang.org/x/crypto v0.42.0
 	golang.org/x/term v0.35.0
 	modernc.org/sqlite v1.38.2

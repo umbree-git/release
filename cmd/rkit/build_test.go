@@ -49,7 +49,7 @@ func TestOrchestrateBuildsMatrixIntoScratch(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, zp := range res.Zips {
-		assertZipCarriesInstaller(t, zp, []string{"install.sh", "umbree"}, string(wantInstallSh))
+		assertZipCarriesInstaller(t, zp, []string{"THIRD_PARTY_NOTICES", "install.sh", "umbree"}, string(wantInstallSh))
 	}
 	if _, err := os.Stat(res.Sums); err != nil {
 		t.Errorf("missing sums file %s: %v", res.Sums, err)
@@ -96,6 +96,11 @@ func assertZipCarriesInstaller(t *testing.T, zp string, wantEntries []string, wa
 
 func writeFixtureModule(t *testing.T, repo string) {
 	t.Helper()
+	writeFixtureModuleLicensed(t, repo, "MIT")
+}
+
+func writeFixtureModuleLicensed(t *testing.T, repo, license string) {
+	t.Helper()
 	write := func(rel, content string) {
 		full := filepath.Join(repo, rel)
 		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
@@ -105,9 +110,8 @@ func writeFixtureModule(t *testing.T, repo string) {
 			t.Fatal(err)
 		}
 	}
-	write("go.mod", "module fixture\n\ngo 1.25.0\n")
-	mainSrc := "package main\n\nimport \"fmt\"\n\nvar version string\n\nfunc main() { fmt.Println(version) }\n"
-	write("cmd/umbree/main.go", mainSrc)
+	write("go.mod", fixtureGoMod("fixture"))
+	write("cmd/umbree/main.go", fixtureMainSrc)
 	write("versions/umbree", "0.1.0\n")
 	write("inner/umbree/install.sh", "#!/bin/sh\necho fixture-install\n")
 
@@ -131,6 +135,8 @@ func writeFixtureModule(t *testing.T, repo string) {
 	copyReal("tools/verify-no-env.sh")
 	copyReal("tools/version.sh")
 	copyReal("cve-gate.tsv")
+	copyReal(licensePolicyFile)
+	useFixtureDep(t, license)
 	copyLegacyOverlay(t, repo)
 
 	if out, err := exec.Command("git", "-C", repo, "init", "-q").CombinedOutput(); err != nil {
@@ -284,9 +290,9 @@ func writeFixtureSource(t *testing.T, src string) {
 	if err := os.Mkdir(src, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	mainSrc := "package main\n\nimport \"fmt\"\n\nvar version string\n\nfunc main() { fmt.Println(version) }\n"
-	mustWriteFile(t, filepath.Join(src, "go.mod"), "module fixturesrc\n\ngo 1.25.0\n")
-	mustWriteFile(t, filepath.Join(src, "cmd", "umbree", "main.go"), mainSrc)
+	mustWriteFile(t, filepath.Join(src, "go.mod"), fixtureGoMod("fixturesrc"))
+	mustWriteFile(t, filepath.Join(src, "cmd", "umbree", "main.go"), fixtureMainSrc)
+	useFixtureDep(t, "MIT")
 	gitSrc := func(args ...string) {
 		t.Helper()
 		c := exec.Command("git", append([]string{"-C", src}, args...)...)

@@ -1,0 +1,11 @@
+# license-policy.txt — the license gate's policy for every Umbree cut.
+# Read by `rkit build` (cmd/rkit/license_gate.go) through release-kit's licensecheck.
+# The three sets are fixed in licensecheck; they are listed here so the policy reads whole.
+#
+# allowed: MIT MIT-0 BSD-2-Clause BSD-3-Clause ISC Apache-2.0 0BSD Zlib CC0-1.0 Unlicense
+# ruling-required: MPL-2.0 unrecognised
+# refused: GPL LGPL AGPL SSPL BUSL Commons-Clause Non-Commercial none
+#
+# Only operator rulings follow, one per line, each naming the ruling it rests on:
+#   ruling <module> <versions> <license> <ref>
+# No module has a ruling yet.

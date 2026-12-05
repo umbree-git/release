@@ -14,6 +14,7 @@ import (
 	"github.com/burrowee-git/release-kit/build"
 	"github.com/burrowee-git/release-kit/checksum"
 	"github.com/burrowee-git/release-kit/minisign"
+	"github.com/burrowee-git/release-kit/pack"
 	"github.com/burrowee-git/release-kit/sign"
 
 	"github.com/umbree-git/release/internal/relconfig"
@@ -303,7 +304,11 @@ func orchestrate(ctx context.Context, o Options) (*Result, error) {
 	if err := verifyNoEnv(ctx, o.RepoDir, arts); err != nil {
 		return nil, err
 	}
-	zips, err := assembleZips(o, stamp, arts)
+	notices, err := licenseGate(ctx, o, stamp, arts)
+	if err != nil {
+		return nil, err
+	}
+	zips, err := assembleZips(o, stamp, arts, notices)
 	if err != nil {
 		return nil, err
 	}
@@ -359,7 +364,7 @@ func verifyNoEnv(ctx context.Context, repoDir string, arts []build.Artifact) err
 	return nil
 }
 
-func assembleZips(o Options, stamp string, arts []build.Artifact) ([]string, error) {
+func assembleZips(o Options, stamp string, arts []build.Artifact, notices string) ([]string, error) {
 	installSh := filepath.Join(o.OutDir, stamp, "install.sh")
 	installFromTree, err := renderInstall(o.Component, stamp, o.SrcDir, o.RepoDir, installSh, o.Channel)
 	if err != nil {
@@ -373,7 +378,7 @@ func assembleZips(o Options, stamp string, arts []build.Artifact) ([]string, err
 		feature := map[string]string{"umbree": "02", "umbreed": "03"}[o.Component]
 		fmt.Fprintf(os.Stderr, "⚠ %s: beta build ships an installer from %s but no install/migrations/ — feature %s adds the ladder; this beta carries none\n", o.Component, o.SrcDir, feature)
 	}
-	zips, err := assemble(o.Component, stamp, o.OutDir, installSh, migs, arts)
+	zips, err := assemble(o.Component, stamp, o.OutDir, installSh, append(migs, pack.Content{Src: notices, Name: licenseNoticesFile}), arts)
 	if err != nil {
 		return nil, fmt.Errorf("assemble: %w", err)
 	}
