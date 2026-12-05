@@ -367,8 +367,8 @@ func TestOrchestrateWritesFiveZips(t *testing.T) {
 	legacyZip := filepath.Join(filepath.Dir(res.Zips[0]), "umbree-darwin-amd64-legacy.zip")
 	entries := zipNames(t, legacyZip)
 	slices.Sort(entries)
-	if !slices.Equal(entries, []string{"install.sh", "umbree"}) {
-		t.Fatalf("%s entries = %v, want install.sh and umbree", legacyZip, entries)
+	if !slices.Equal(entries, []string{"THIRD_PARTY_NOTICES", "install.sh", "umbree"}) {
+		t.Fatalf("%s entries = %v, want THIRD_PARTY_NOTICES, install.sh and umbree", legacyZip, entries)
 	}
 }
 
