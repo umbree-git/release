@@ -136,7 +136,7 @@ func writeFixtureModuleLicensed(t *testing.T, repo, license string) {
 	copyReal("tools/version.sh")
 	copyReal("cve-gate.tsv")
 	copyReal(licensePolicyFile)
-	useFixtureDep(t, repo, license)
+	useFixtureDep(t, license)
 	copyLegacyOverlay(t, repo)
 
 	if out, err := exec.Command("git", "-C", repo, "init", "-q").CombinedOutput(); err != nil {
@@ -292,7 +292,7 @@ func writeFixtureSource(t *testing.T, src string) {
 	}
 	mustWriteFile(t, filepath.Join(src, "go.mod"), fixtureGoMod("fixturesrc"))
 	mustWriteFile(t, filepath.Join(src, "cmd", "umbree", "main.go"), fixtureMainSrc)
-	useFixtureDep(t, src, "MIT")
+	useFixtureDep(t, "MIT")
 	gitSrc := func(args ...string) {
 		t.Helper()
 		c := exec.Command("git", append([]string{"-C", src}, args...)...)

@@ -3,9 +3,7 @@ package main
 import (
 	"archive/zip"
 	"os"
-	"os/exec"
 	"path/filepath"
-	"runtime"
 	"testing"
 )
 
@@ -19,23 +17,17 @@ func fixtureGoMod(module string) string {
 	return "module " + module + "\n\ngo 1.25.0\n\nrequire " + fixtureDepPath + " " + fixtureDepVersion + "\n"
 }
 
-func useFixtureDep(t *testing.T, srcDir, license string) {
+func useFixtureDep(t *testing.T, license string) {
 	t.Helper()
 	root := t.TempDir()
 	proxy := filepath.Join(root, "proxy")
 	writeFixtureProxy(t, proxy, license)
 	t.Setenv("GOPROXY", "file://"+filepath.ToSlash(proxy))
 	t.Setenv("GOSUMDB", "off")
-	t.Setenv("GOFLAGS", "-modcacherw")
+	t.Setenv("GOFLAGS", "-modcacherw -mod=mod")
 	t.Setenv("GOMODCACHE", filepath.Join(root, "modcache"))
 	t.Setenv("GOPATH", filepath.Join(root, "gopath"))
 	t.Setenv("GOTOOLCHAIN", "local")
-	tidy := exec.Command(filepath.Join(runtime.GOROOT(), "bin", "go"), "mod", "tidy")
-	tidy.Dir = srcDir
-	tidy.Env = append(os.Environ(), "GOWORK=off")
-	if out, err := tidy.CombinedOutput(); err != nil {
-		t.Fatalf("go mod tidy fixture: %v\n%s", err, out)
-	}
 }
 
 func writeFixtureProxy(t *testing.T, proxy, license string) {
