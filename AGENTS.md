@@ -37,6 +37,7 @@
 | `umbree/`, `umbreed/` | per-component release assets and bootstraps |
 | `umbree-release.pub` | the public minisign key downloads are verified against |
 | `cve-waivers.tsv` | the CVE gate's waivers, one file for both components: operator-ruled rows, each expiring within 90 days |
+| `license-policy.txt` | the license gate's policy: the allowed, ruling-required and refused sets as a header, then only operator rulings (`ruling <module> <versions> <license> <ref>`), each citing the ruling it rests on. Never add a ruling without one |
 | `cve-gate.tsv` | the CVE gate's arguments as data, per component (header `component`, `key`, `value`, tab-separated): `source` (relative to the brand root), `gowork`, each `go` module dir (relative to the source), `waivers` (relative to this repo). Read by `rkit build`, `rkit cve-scan` and the machine's daily scan; never code, never `--report` |
 
 Tests sit beside what they test as `<name>.test.sh` for shell and `*_test.go`
@@ -45,7 +46,7 @@ for `cmd/rkit`. A change to a tool changes its test in the same commit.
 ## Cutting a release
 
 The whole procedure is `README.md` → "How releases are made", with the beta
-channel in "Beta channel". Seven repo-specific facts that decide whether a cut
+channel in "Beta channel". Eight repo-specific facts that decide whether a cut
 can run at all:
 
 - **Launch `tools/release.command` in a real desktop session**, unmodified.
@@ -112,6 +113,22 @@ can run at all:
   beta-only component, and never stages, signs, tags, registers, commits,
   pushes or moves a checkout; `RKIT` and `CVE_GATE` are its test seams
   (`tools/cve-scan.test.sh`).
+- **Every build runs the license gate after compiling and before packing.**
+  `rkit build` reads the module list of every binary it built
+  (`debug/buildinfo`), finds each module's license in `go env GOMODCACHE` and
+  judges it with release-kit's `licensecheck` against `license-policy.txt`
+  (`cmd/rkit/license_gate.go`). A refused, unrecognised, ruling-required or
+  missing license stops the cut with `license gate: <module>@<version>: license
+  <id>: <rule>` before any zip, notarization, sum or stage; no flag skips it, on
+  either channel. A clean scan writes `dist/<stamp>/THIRD_PARTY_NOTICES` (module,
+  version, copyright line, full license text, Apache NOTICE), and every zip
+  carries it. It is generated on every cut, never edited. The first-party
+  `umbree-git/core` modules carry no license file, so they fail closed as
+  `no-license` until they gain one or the policy records an operator ruling.
+  No shipped surface carries an npm lockfile (the cli console's
+  `render_check` is a dev-only test harness), so no lockfile is judged; a web
+  UI with third-party packages added to a kit needs `licensecheck.ReadLockfile`
+  in the gate. `licenseGate` is the test seam.
 - **Hosts, static paths and credentials are never written in this repo.** They
   come from the operator's sealed configuration at cut time; documentation uses
   `<RELEASE_HOST>`, `<STATIC_DIR>`, `<downloads-base>` (`secrets.md`).
