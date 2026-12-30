@@ -241,22 +241,23 @@ installable is pinned permanently with `umbree-release-manage admin pin`.
 
 | OS | arm64 | amd64 |
 |---|---|---|
-| macOS (darwin) 12+ | ✓ | ✓ |
-| macOS (darwin) 10.15–11 | — | ✓ `darwin-amd64-legacy` |
+| macOS (darwin) 13+ | ✓ | ✓ |
+| macOS (darwin) 10.15–12 | — | ✓ `darwin-amd64-legacy` |
 | Linux | ✓ | ✓ |
 
 Every release carries five zips per component: the four stock targets and
 `<comp>-darwin-amd64-legacy.zip`, a best-effort build for Intel Macs on macOS
-10.15 and 11. A stock darwin binary from the pinned Go links a macOS 12 API and
-aborts in dyld before `main` there; the legacy binary is the same source built
-through a pinned `crypto/x509` overlay (`tools/legacy/darwin/README.md`) and is
-signed, notarized and listed in `SHA256SUMS.txt` like the others. Apple Silicon
-below macOS 12 is not supported.
+10.15 to 12. The pinned Go supports macOS 13 and later, and its stock darwin
+binary links a macOS 12 API, so on 10.15 and 11 it aborts in dyld before
+`main`; the legacy binary is the same source built through a pinned
+`crypto/x509` overlay (`tools/legacy/darwin/README.md`) and is signed,
+notarized and listed in `SHA256SUMS.txt` like the others. Apple Silicon below
+macOS 13 is not supported.
 
-The bootstrap picks the zip by itself (`tools/modules/platform-detect.sh` v2,
-adopted from Clawee): on darwin it reads the major version from
-`sw_vers -productVersion`, sends an Intel Mac below 12 to the legacy zip, and
-stops on Apple Silicon below 12 with "upgrade to macOS 12 or later". A version
+The bootstrap picks the zip by itself (`tools/modules/platform-detect.sh` v4,
+Clawee's v2 with the floor raised to 13): on darwin it reads the major version
+from `sw_vers -productVersion`, sends an Intel Mac below 13 to the legacy zip, and
+stops on Apple Silicon below 13 with "upgrade to macOS 13 or later". A version
 it cannot read counts as current, so that host gets the stock zip and is never
 refused. Linux is not affected.
 

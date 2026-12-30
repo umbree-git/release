@@ -4,7 +4,7 @@
 
 Go ≥ 1.25 verifies TLS chains on darwin through `SecTrustCopyCertificateChain`,
 a macOS 12 API that `crypto/x509` imports non-lazily. Every darwin binary built
-with the pinned go1.26.11 toolchain therefore dies in dyld, before `main`, on
+with the pinned go1.27.5 toolchain therefore dies in dyld, before `main`, on
 macOS 10.15 and 11:
 
 ```
@@ -114,9 +114,9 @@ procedure in its own README ("Go-bump procedure"). Then here:
 
 ## Support statement
 
-`darwin-amd64-legacy` is **best effort for Intel Macs on macOS 10.15–11**. It
+`darwin-amd64-legacy` is **best effort for Intel Macs on macOS 10.15–12**. It
 exists while Apple still ships `SecTrustGetCertificateAtIndex` and the overlay
 still applies to the pinned Go. When either stops, the target is dropped from
-`rkit build` and a legacy host is told to move to macOS 12 — it is not fought
-for. Apple Silicon below macOS 12 is not shipped at all; the bootstrap's
-`platform-detect` v2 refuses it with that message.
+`rkit build` and a legacy host is told to move to macOS 13 — it is not fought
+for. Apple Silicon below macOS 13 is not shipped at all; the bootstrap's
+`platform-detect` v4 refuses it with that message.

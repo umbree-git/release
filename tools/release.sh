@@ -12,7 +12,7 @@ Usage:
 This repo has NO shell build path. Building, signing, and (with --apple)
 notarizing the artifact set live entirely in `rkit build` (the produce half),
 which stamps + cross-compiles the component for darwin/{arm64,amd64} +
-linux/{arm64,amd64} and darwin-amd64-legacy (Intel macOS 10.15–11, built
+linux/{arm64,amd64} and darwin-amd64-legacy (Intel macOS 10.15–12, built
 through tools/legacy/darwin on the pinned toolchain), writes SHA256SUMS.txt,
 and minisign-signs it into dist/<stamp>/. Nothing here builds, signs,
 notarizes or bumps a version.

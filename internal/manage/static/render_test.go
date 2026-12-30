@@ -287,7 +287,7 @@ func TestUpgradeModeSharesTheTrustBlock(t *testing.T) {
 	}
 }
 
-func TestRenderedBootstrapCarriesPlatformDetectV2(t *testing.T) {
+func TestRenderedBootstrapCarriesPlatformDetectV4(t *testing.T) {
 	for _, comp := range []string{"umbree", "umbreed"} {
 		install, upgrade := renderBoth(t, comp)
 		for mode, out := range map[string]string{"install": install, "upgrade": upgrade} {
@@ -299,8 +299,9 @@ func TestRenderedBootstrapCarriesPlatformDetectV2(t *testing.T) {
 			for _, want := range []string{
 				`_pd_major="$(sw_vers -productVersion 2>/dev/null | cut -d. -f1)"`,
 				`case "$_pd_major" in ''|*[!0-9]*) _pd_major=99 ;; esac`,
+				`if [ "$_pd_major" -lt 13 ]; then`,
 				"amd64) ARCH=amd64-legacy ;;",
-				`arm64) fail "macOS $_pd_major on Apple Silicon is not supported — upgrade to macOS 12 or later" ;;`,
+				`arm64) fail "macOS $_pd_major on Apple Silicon is not supported — upgrade to macOS 13 or later" ;;`,
 			} {
 				if !strings.Contains(block, want) {
 					t.Errorf("%s %s: the served platform-detect block lacks %q", comp, mode, want)
