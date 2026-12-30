@@ -425,3 +425,17 @@ Project `2026-10-19-umbree-darwin-legacy`, feature 02. Umbree takes Clawee's
   `install-minisign-linux` v2 and `require-minisign` v3. They are outside
   this project's scope and stay at Umbree's versions; a later sync adopts
   them deliberately.
+
+## Umbree's own `platform-detect` v4 (2026-12-30)
+
+Project `2026-12-30-umbree-go-1-27-5-cve`. The pinned Go moved to 1.27, which
+supports macOS 13 and later, so the floor moves from 12 to 13. An Intel Mac on
+macOS 12 now gets the `darwin-amd64-legacy` zip and Apple Silicon on macOS 12
+is refused with "upgrade to macOS 13 or later". Nothing else in the module's
+behaviour changes.
+
+Clawee is at v2 and Burrowee at v3, both with the floor at 12, so Umbree takes
+v4. `tools/sync-modules.sh` against either reports `AHEAD (they are behind)`
+and never copies the older module back. `tools/sync-modules.test.sh` pins the
+v4 bytes. If either publishes a different v4, the sync reports a LOCAL FORK,
+and the two are reconciled then.

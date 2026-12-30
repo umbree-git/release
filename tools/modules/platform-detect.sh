@@ -1,6 +1,6 @@
-# module: platform-detect  v2
+# module: platform-detect  v4
 # needs:  helpers
-# since:  2026-08-27
+# since:  2026-12-30
 case "$(uname -s)" in
     Darwin) OS=darwin ;;
     Linux)  OS=linux ;;
@@ -12,16 +12,17 @@ case "$(uname -m)" in
     *)             fail "unsupported arch: $(uname -m) (@brand@ ships arm64 + amd64 only)" ;;
 esac
 
-# Intel Macs below macOS 12 need the darwin-amd64-legacy artifact (Go >= 1.25
-# imports a macOS-12-only Security.framework symbol; the legacy build does not).
-# Apple Silicon below 12 is not shipped: refuse with the upgrade path.
+# The pinned Go supports macOS 13 and later. Intel Macs below 13 get the
+# best-effort darwin-amd64-legacy artifact, which also runs without the
+# macOS-12-only Security.framework symbol that stock builds import.
+# Apple Silicon below 13 is not shipped: refuse with the upgrade path.
 if [ "$OS" = darwin ]; then
     _pd_major="$(sw_vers -productVersion 2>/dev/null | cut -d. -f1)"
     case "$_pd_major" in ''|*[!0-9]*) _pd_major=99 ;; esac
-    if [ "$_pd_major" -lt 12 ]; then
+    if [ "$_pd_major" -lt 13 ]; then
         case "$ARCH" in
             amd64) ARCH=amd64-legacy ;;
-            arm64) fail "macOS $_pd_major on Apple Silicon is not supported — upgrade to macOS 12 or later" ;;
+            arm64) fail "macOS $_pd_major on Apple Silicon is not supported — upgrade to macOS 13 or later" ;;
         esac
     fi
 fi

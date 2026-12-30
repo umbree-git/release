@@ -64,7 +64,7 @@ can run at all:
   force) when `dev` has diverged; it stops only on a conflict or a `dev` that
   moved mid-cut, naming the manual merge (`tools/RUNBOOK.md`).
 - **The cut's `go` is pinned.** Every cut builds five zips per component: the
-  four stock targets and `darwin-amd64-legacy` (Intel macOS 10.15–11), which
+  four stock targets and `darwin-amd64-legacy` (Intel macOS 10.15–12), which
   `rkit build` compiles through the `crypto/x509` overlay in
   `tools/legacy/darwin/` (`cmd/rkit/legacy.go`). The overlay is valid for one
   stdlib only, so `rkit build` refuses before stamping unless `go version`
@@ -123,9 +123,13 @@ renders `<comp>/install.sh` at each promote or static republish against the
 promoted stamp; the committed `<comp>/install.sh` must equal that render
 (`internal/manage/static/agreement_test.go`). A bootstrap change therefore
 reaches users only once the operator deploys the console and then promotes.
-A `platform-detect` v2 bootstrap promoted over a four-zip stamp sends an Intel
-Mac below macOS 12 to a legacy zip that does not exist, so every pre-legacy
+A `platform-detect` v4 bootstrap promoted over a four-zip stamp sends an Intel
+Mac below macOS 13 to a legacy zip that does not exist, so every pre-legacy
 staged stamp is promoted or abandoned before that deploy (`tools/RUNBOOK.md`).
+The floor takes effect with that deploy and a republish, whichever stamp is
+live, so deploy it together with promoting the first Go 1.27 stamps. A
+`UMBREE_VERSION` pin to a four-zip release fails to download on an Intel Mac
+below macOS 13, which asks for the legacy zip that release lacks.
 The site page claims the legacy build for both components, so promote the
 two legacy-carrying stamps back to back.
 
