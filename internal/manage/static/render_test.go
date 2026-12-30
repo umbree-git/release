@@ -287,7 +287,7 @@ func TestUpgradeModeSharesTheTrustBlock(t *testing.T) {
 	}
 }
 
-func TestRenderedBootstrapCarriesPlatformDetectV3(t *testing.T) {
+func TestRenderedBootstrapCarriesPlatformDetectV4(t *testing.T) {
 	for _, comp := range []string{"umbree", "umbreed"} {
 		install, upgrade := renderBoth(t, comp)
 		for mode, out := range map[string]string{"install": install, "upgrade": upgrade} {

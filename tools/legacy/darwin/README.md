@@ -119,4 +119,4 @@ exists while Apple still ships `SecTrustGetCertificateAtIndex` and the overlay
 still applies to the pinned Go. When either stops, the target is dropped from
 `rkit build` and a legacy host is told to move to macOS 13 — it is not fought
 for. Apple Silicon below macOS 13 is not shipped at all; the bootstrap's
-`platform-detect` v3 refuses it with that message.
+`platform-detect` v4 refuses it with that message.

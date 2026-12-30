@@ -1,4 +1,4 @@
-# module: platform-detect  v3
+# module: platform-detect  v4
 # needs:  helpers
 # since:  2026-12-30
 case "$(uname -s)" in

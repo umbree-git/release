@@ -31,8 +31,8 @@ detect() {
     PATH="$dir:$W/base" /bin/sh -c 'exec 3>&1; fail() { printf "REFUSED: %s" "$*" >&3; exit 1; }; COMP=umbreed; . "$1" >/dev/null 2>&1; printf "%s/%s" "$OS" "$ARCH" >&3' _ "$MOD"
 }
 
-echo "# platform-detect v3"
-check "the module is v3" "$(sed -n '1s/^# module: platform-detect  *\(v[0-9]*\).*/\1/p' "$MOD")" "v3"
+echo "# platform-detect v4"
+check "the module is v4" "$(sed -n '1s/^# module: platform-detect  *\(v[0-9]*\).*/\1/p' "$MOD")" "v4"
 
 echo "# Intel below macOS 13 gets the legacy zip, 13+ the stock one"
 check "Intel 10.15 → amd64-legacy" "$(detect Darwin x86_64 10.15.7)" "darwin/amd64-legacy"

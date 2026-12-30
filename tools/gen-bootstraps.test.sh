@@ -181,7 +181,7 @@ check "keep-control: a continued line ended by code renders" "$rc" "0"
 check "…with the comment stripped" "$(grep -c '^# goes$' "$FX/umbree/install.sh" 2>/dev/null)" "0"
 rm -rf "$FX"
 
-echo "# the bootstrap carries platform-detect v3"
+echo "# the bootstrap carries platform-detect v4"
 H="$(mktemp -d)"
 printf '#!/bin/sh\ncase "$1" in -s) echo Darwin ;; -m) echo "$FAKE_MACHINE" ;; esac\n' > "$H/uname"
 printf '#!/bin/sh\necho "$FAKE_SW_VERS"\n' > "$H/sw_vers"

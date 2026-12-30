@@ -254,7 +254,7 @@ binary links a macOS 12 API, so on 10.15 and 11 it aborts in dyld before
 notarized and listed in `SHA256SUMS.txt` like the others. Apple Silicon below
 macOS 13 is not supported.
 
-The bootstrap picks the zip by itself (`tools/modules/platform-detect.sh` v3,
+The bootstrap picks the zip by itself (`tools/modules/platform-detect.sh` v4,
 Clawee's v2 with the floor raised to 13): on darwin it reads the major version
 from `sw_vers -productVersion`, sends an Intel Mac below 13 to the legacy zip, and
 stops on Apple Silicon below 13 with "upgrade to macOS 13 or later". A version

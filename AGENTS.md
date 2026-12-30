@@ -123,9 +123,13 @@ renders `<comp>/install.sh` at each promote or static republish against the
 promoted stamp; the committed `<comp>/install.sh` must equal that render
 (`internal/manage/static/agreement_test.go`). A bootstrap change therefore
 reaches users only once the operator deploys the console and then promotes.
-A `platform-detect` v3 bootstrap promoted over a four-zip stamp sends an Intel
+A `platform-detect` v4 bootstrap promoted over a four-zip stamp sends an Intel
 Mac below macOS 13 to a legacy zip that does not exist, so every pre-legacy
 staged stamp is promoted or abandoned before that deploy (`tools/RUNBOOK.md`).
+The floor takes effect with that deploy and a republish, whichever stamp is
+live, so deploy it together with promoting the first Go 1.27 stamps. A
+`UMBREE_VERSION` pin to a four-zip release fails to download on an Intel Mac
+below macOS 13, which asks for the legacy zip that release lacks.
 The site page claims the legacy build for both components, so promote the
 two legacy-carrying stamps back to back.
 

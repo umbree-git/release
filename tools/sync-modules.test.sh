@@ -51,9 +51,9 @@ sha_of() {
     if command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | awk '{print $1}'
     else sha256sum "$1" | awk '{print $1}'; fi
 }
-own_v3=87a245411bb6b0bfdd3a282a50520ac5690b9e73b3413b71b88e1b218276f293
+own_v4=632784acd78ea1c3144d0c23937984500a3c723c1a1b3badb0589288a4e15867
 lock_row="$(awk '$1 == "platform-detect" { print $2, $3 }' "$HERE/tools/modules/MODULES.lock")"
-[ "$lock_row" = "v3 $own_v3" ] || die "MODULES.lock carries platform-detect '$lock_row', want v3 at the recorded bytes $own_v3"
-[ "$(sha_of "$HERE/tools/modules/platform-detect.sh")" = "$own_v3" ] \
-    || die "tools/modules/platform-detect.sh is not the recorded v3: a changed module needs a new version and a new record here"
-printf '\nALL OK — six verdicts; only UPDATED and NEW copy, and neither touches an excluded module; platform-detect is the recorded v3\n'
+[ "$lock_row" = "v4 $own_v4" ] || die "MODULES.lock carries platform-detect '$lock_row', want v4 at the recorded bytes $own_v4"
+[ "$(sha_of "$HERE/tools/modules/platform-detect.sh")" = "$own_v4" ] \
+    || die "tools/modules/platform-detect.sh is not the recorded v4: a changed module needs a new version and a new record here"
+printf '\nALL OK — six verdicts; only UPDATED and NEW copy, and neither touches an excluded module; platform-detect is the recorded v4\n'
